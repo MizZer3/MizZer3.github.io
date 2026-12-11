@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AURA X1 — Flagship Acoustic Architecture. Sculpted Grade-5 Titanium headphones with 45mm Beryllium drivers and Adaptive 8-Mic ANC.">
+  <title>AURA X1 — Sculpted Titanium. Pure Silence.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+
+  <!-- Minimalist Preloader -->
+  <div id="preloader" class="preloader" aria-label="Loading experience">
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.25" opacity="0.45"/>
+          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="1.25" fill="currentColor"/>
+        </svg>
+        <span id="preloader-brand-name">AURA X1</span>
+      </div>
+
+      <div
+        id="preloader-bar"
+        class="preloader-track"
+        role="progressbar"
+        aria-label="Loading 3D product frames"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <div id="preloader-fill" class="preloader-fill"></div>
+      </div>
+
+      <div class="preloader-meta">
+        <span class="preloader-status">CALIBRATING ACOUSTIC VIEW</span>
+        <span id="preloader-percent" class="preloader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#showcase" class="brand-link" id="nav-brand-link" aria-label="AURA X1 Home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.25" opacity="0.45"/>
+          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="1.25" fill="currentColor"/>
+        </svg>
+        <span id="nav-logo-text" class="brand-wordmark">AURA X1</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul id="primary-nav-list" class="nav-list">
+          <li><a href="#showcase" data-nav-progress="0">Overview</a></li>
+          <li><a href="#showcase" data-nav-progress="0.33">Acoustics</a></li>
+          <li><a href="#showcase" data-nav-progress="0.59">ANC</a></li>
+          <li><a href="#specs">Specs</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="nav-cta" id="nav-cta-btn" data-open-preorder>
+        Pre-Order
+      </button>
+    </div>
+
+    <!-- 2px Scroll Progress Hairline -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Right-Side Minimalist Chapter Dots (01 · 02 · 03 · 04) -->
+  <nav id="chapter-dots" class="chapter-dots" aria-label="Showcase chapters"></nav>
+
+  <main id="main-content">
+    <!-- 550vh Scroll-Driven 3D Exploded Showcase -->
+    <section id="showcase" class="showcase" aria-label="AURA X1 Interactive Product Showcase">
+      <div class="showcase-sticky">
+        <div class="canvas-wrap">
+          <canvas
+            id="product-canvas"
+            role="img"
+            aria-label="AURA X1 headphones interactive 3D exploded mechanical view"
+          ></canvas>
+        </div>
+
+        <div class="bottom-scrim" aria-hidden="true"></div>
+
+        <!-- 4 Scroll-Synchronized HTML/CSS Story Overlays (populated from config.js) -->
+        <div id="story-layers" class="story-layers"></div>
+      </div>
+    </section>
+
+    <!-- Technical Specifications — Apple-Style Dark Bento Grid -->
+    <section id="specs" class="specs-section" aria-labelledby="specs-heading">
+      <div class="section-container">
+        <div class="section-header">
+          <p id="specs-eyebrow" class="eyebrow">TECHNICAL SPECIFICATIONS</p>
+          <h2 id="specs-heading" class="section-title">Engineered to the Micron.</h2>
+          <p id="specs-subtitle" class="section-subtitle">
+            Every acoustic chamber, copper winding, and titanium tolerance calibrated for reference studio neutrality.
+          </p>
+        </div>
+
+        <div id="bento-grid" class="bento-grid"></div>
+      </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section id="preorder" class="cta-section" aria-labelledby="cta-heading">
+      <div class="section-container">
+        <div class="cta-card">
+          <p id="cta-eyebrow" class="eyebrow">FIRST EDITION · SERIALIZED</p>
+          <h2 id="cta-heading" class="cta-title">Experience Pure Silence</h2>
+          <p id="cta-subtitle" class="cta-subtitle">
+            Individually calibrated in an anechoic chamber. Includes 3-year Titanium Care and complimentary express delivery.
+          </p>
+          <div class="cta-actions">
+            <button type="button" id="cta-preorder-btn" class="primary-cta-btn" data-open-preorder>
+              Pre-Order — $549
+            </button>
+          </div>
+          <p id="cta-note" class="cta-note">
+            Ships Q1 · Free 30-day studio audition · No charge until dispatch
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span id="footer-brand-name" class="brand-wordmark">AURA X1</span>
+        <span id="footer-copyright" class="footer-copy">© 2026 AURA Acoustics. Interactive Showcase Template.</span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#showcase" data-nav-progress="0">Overview</a>
+        <a href="#showcase" data-nav-progress="0.33">Acoustics</a>
+        <a href="#showcase" data-nav-progress="0.59">ANC</a>
+        <a href="#specs">Specs</a>
+        <button type="button" class="footer-link-btn" data-open-preorder>Pre-Order</button>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog for Pre-Order Demo -->
+  <dialog
+    id="preorder-dialog"
+    class="preorder-dialog"
+    closedby="any"
+    aria-labelledby="preorder-dialog-title"
+  >
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p id="modal-eyebrow" class="eyebrow">RESERVE FIRST EDITION</p>
+          <h1 id="preorder-dialog-title" class="dialog-title">Pre-Order AURA X1</h1>
+        </div>
+        <button
+          type="button"
+          id="dialog-close-btn"
+          class="dialog-close"
+          aria-label="Close pre-order dialog"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="preorder-form" class="dialog-form" novalidate>
+        <p id="modal-subtitle" class="dialog-subtitle">
+          Lock in priority production allocation. This is an interactive showcase demo — no payment is processed.
+        </p>
+
+        <fieldset class="finish-fieldset">
+          <legend class="field-label">Select Titanium Finish</legend>
+          <div id="finish-options" class="finish-options"></div>
+        </fieldset>
+
+        <div class="field-group">
+          <label for="preorder-name" class="field-label">Full Name</label>
+          <input
+            id="preorder-name"
+            name="name"
+            type="text"
+            class="field-input"
+            autocomplete="name"
+            placeholder="Alex Rivera"
+            required
+            autofocus
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="preorder-email" class="field-label">Email Address</label>
+          <input
+            id="preorder-email"
+            name="email"
+            type="email"
+            class="field-input"
+            autocomplete="email"
+            placeholder="alex@studio.audio"
+            required
+          >
+        </div>
+
+        <p id="preorder-error" class="form-error" role="alert" hidden></p>
+
+        <div class="dialog-summary">
+          <div>
+            <span id="modal-product-summary" class="summary-product">AURA X1 · Obsidian Titanium</span>
+            <span class="summary-meta">Complimentary express shipping · 3-year Titanium Care</span>
+          </div>
+          <span id="modal-price" class="summary-price">$549</span>
+        </div>
+
+        <button type="submit" id="modal-submit-btn" class="primary-cta-btn dialog-submit">
+          Reserve Now — $549
+        </button>
+      </form>
+
+      <div id="preorder-success" class="dialog-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="eyebrow">ALLOCATION CONFIRMED</p>
+        <h2 class="success-title">You’re on the First Edition List</h2>
+        <p id="success-details" class="success-details"></p>
+        <div class="reservation-badge">
+          <span class="reservation-label">RESERVATION ID</span>
+          <span id="reservation-code" class="reservation-code">#AX1-0482</span>
+        </div>
+        <button type="button" id="dialog-done-btn" class="primary-cta-btn dialog-submit">
+          Done
+        </button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
