@@ -30,7 +30,7 @@ window.PRODUCT_CONFIG = {
 
   scroll: {
     containerHeightVh: 550,
-    lerp: 0.10, // Smooth inertial damping for 60 FPS canvas scrubbing
+    lerp: 0.085, // Silky inertial damping for 60 FPS canvas scrubbing
   },
 
   nav: {
@@ -39,15 +39,15 @@ window.PRODUCT_CONFIG = {
     links: [
       { label: 'Overview', type: 'progress', target: 0.0 },
       { label: 'Acoustics', type: 'progress', target: 0.33 },
-      { label: 'ANC', type: 'progress', target: 0.59 },
+      { label: 'ANC', type: 'progress', target: 0.58 },
       { label: 'Specs', type: 'anchor', target: '#specs' },
     ],
   },
 
   /**
    * 4 Scroll-Driven Chapters inside the 550vh showcase.
-   * Positions are calibrated for the horizontal Exploded View so no text ever
-   * obscures the middle band of separating earcups, drivers, and copper coils.
+   * Overlapping ranges create smooth crossfades with zero dead zones.
+   * Ultra-compact icon cards keep the exploded headphones 100% unobstructed.
    */
   chapters: [
     {
@@ -55,7 +55,8 @@ window.PRODUCT_CONFIG = {
       dotLabel: '01',
       dotTitle: 'Overview',
       focusProgress: 0.0,
-      range: [0.0, 0.18],
+      range: [0.0, 0.22],
+      fadeOutStart: 0.16,
       layout: 'hero',
       badge: 'FLAGSHIP ACOUSTIC ARCHITECTURE',
       title: 'AURA X1',
@@ -65,50 +66,44 @@ window.PRODUCT_CONFIG = {
     {
       id: 'acoustics',
       dotLabel: '02',
-      dotTitle: 'Acoustic Engine',
+      dotTitle: '45mm Beryllium',
       focusProgress: 0.33,
-      range: [0.22, 0.44],
+      range: [0.19, 0.47],
       layout: 'bottom-left',
-      eyebrow: '01 / ACOUSTIC ENGINE',
-      title: '45mm Beryllium Drivers',
-      description:
-        'Pure vapor-deposited beryllium diaphragms achieve ultra-fast transient response with near-zero breakup across the entire audible spectrum. Dual-chamber acoustic damping isolates low-end authority from delicate upper harmonics.',
+      icon: 'driver',
+      title: '45mm Beryllium',
       metrics: [
-        { value: '5 Hz – 40 kHz', label: 'Frequency Response' },
-        { value: '< 0.08%', label: 'Harmonic Distortion' },
+        { value: '5 Hz – 40 kHz', label: 'Range' },
+        { value: '< 0.08%', label: 'THD' },
       ],
     },
     {
       id: 'anc',
       dotLabel: '03',
-      dotTitle: 'Silence Architecture',
-      focusProgress: 0.59,
-      range: [0.48, 0.70],
+      dotTitle: 'Adaptive 8-Mic ANC',
+      focusProgress: 0.58,
+      range: [0.44, 0.72],
       layout: 'bottom-right',
-      eyebrow: '02 / SILENCE ARCHITECTURE',
+      icon: 'anc',
       title: 'Adaptive 8-Mic ANC',
-      description:
-        'Eight beam-forming MEMS microphones sample ambient acoustic pressure 48,000 times per second to synthesize phase-inverted counter-waves in real time. Cabin roar and urban noise vanish while musical timbre stays natural.',
       metrics: [
-        { value: '-48 dB', label: 'Noise Cancellation' },
-        { value: '0.02 ms', label: 'Phase Inversion' },
+        { value: '-48 dB', label: 'Reduction' },
+        { value: '0.02 ms', label: 'Latency' },
       ],
     },
     {
       id: 'chassis',
       dotLabel: '04',
       dotTitle: 'Precision Chassis',
-      focusProgress: 0.84,
-      range: [0.74, 0.94],
+      focusProgress: 0.81,
+      range: [0.69, 0.96],
       layout: 'bottom-bar',
-      eyebrow: '03 / PRECISION CHASSIS',
-      title: 'Grade-5 Titanium Frame',
-      description:
-        'CNC-milled aerospace titanium yokes paired with pressure-balanced memory foam engineered for effortless marathon listening.',
-      pills: [
-        { value: '60 Hours', label: 'Battery' },
-        { value: '265 g', label: 'Weight' },
-        { value: 'USB-C', label: 'Lossless Audio' },
+      ariaTitle: 'Precision Chassis & Endurance',
+      items: [
+        { icon: 'shield', label: 'Grade-5 Titanium' },
+        { icon: 'battery', label: '60h Battery' },
+        { icon: 'feather', label: '265g' },
+        { icon: 'usbc', label: 'USB-C Lossless' },
       ],
     },
   ],

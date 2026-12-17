@@ -13,6 +13,7 @@
   const preloaderPercent = document.getElementById('preloader-percent');
   const scrollProgressEl = document.getElementById('scroll-progress');
   const showcaseEl = document.getElementById('showcase');
+  const canvasWrapEl = document.querySelector('.canvas-wrap');
   const canvas = document.getElementById('product-canvas');
   const ctx = canvas.getContext('2d', { alpha: false });
   const storyLayersEl = document.getElementById('story-layers');
@@ -42,6 +43,22 @@
   let dotButtons = [];
   let navProgressLinks = [];
   let scrollCueEl = null;
+
+  // Minimalist Thin-Stroke Monochrome SVG Icons (stroke-width="1.5", fill="none")
+  const ICONS = {
+    driver:
+      '<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>',
+    anc:
+      '<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M9 21h6"/><path d="M3 5l3 3M21 5l-3 3"/></svg>',
+    shield:
+      '<svg class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.8-3 8.6-7 10-4-1.4-7-5.2-7-10V6l7-3z"/></svg>',
+    battery:
+      '<svg class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2"/><path d="M21.5 10.5v3"/><path d="M6.5 10v4M10 10v4M13.5 10v4"/></svg>',
+    feather:
+      '<svg class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 4.2a5.5 5.5 0 0 0-7.8 0L5 11.6V19h7.4l7.8-7.4a5.5 5.5 0 0 0 0-7.4z"/><path d="M16 8L3 21"/><path d="M17.5 14H10"/></svg>',
+    usbc:
+      '<svg class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l2-5 3 10 3-8 2 5 2-2h5"/></svg>',
+  };
 
   // --------------------------------------------------------------------------
   // Utilities
@@ -167,24 +184,20 @@
           </div>
         `;
       } else if (chapter.layout === 'bottom-bar') {
-        const pillsHtml = (chapter.pills || [])
+        const itemsHtml = (chapter.items || [])
           .map(
-            (pill) => `
-              <div class="spec-pill">
-                <span class="spec-pill-value">${pill.value}</span>
-                <span class="spec-pill-label">${pill.label}</span>
+            (item) => `
+              <div class="bar-item">
+                ${ICONS[item.icon] || ''}
+                <span class="bar-label">${item.label}</span>
               </div>
             `
           )
           .join('');
         inner.innerHTML = `
           <div class="glass-panel">
-            <div class="bar-copy">
-              <p class="eyebrow">${chapter.eyebrow}</p>
-              <h2 class="card-title">${chapter.title}</h2>
-              <p class="card-desc">${chapter.description}</p>
-            </div>
-            <div class="spec-pills">${pillsHtml}</div>
+            <h2 class="visually-hidden">${chapter.ariaTitle || chapter.dotTitle}</h2>
+            <div class="bar-items">${itemsHtml}</div>
           </div>
         `;
       } else {
@@ -200,9 +213,10 @@
           .join('');
         inner.innerHTML = `
           <div class="glass-panel">
-            <p class="eyebrow">${chapter.eyebrow}</p>
-            <h2 class="card-title">${chapter.title}</h2>
-            <p class="card-desc">${chapter.description}</p>
+            <div class="card-head">
+              ${ICONS[chapter.icon] || ''}
+              <h2 class="card-title">${chapter.title}</h2>
+            </div>
             <div class="metrics-row">${metricsHtml}</div>
           </div>
         `;
@@ -558,38 +572,38 @@
       let translateY = 0;
 
       if (start === 0) {
-        // Hero starts at full opacity, holds through 0.11, eases out cleanly by 0.18
-        const fadeOutStart = Math.max(0.06, end - 0.07);
+        // Hero holds full opacity until fadeOutStart (16%), then smoothly crossfades out by 22%
+        const fadeOutStart = chapter.fadeOutStart !== undefined ? chapter.fadeOutStart : Math.max(0.06, end - 0.06);
         if (progress <= fadeOutStart) {
           opacity = 1;
           translateY = 0;
         } else if (progress < end) {
           const t = smoothstep(fadeOutStart, end, progress);
           opacity = 1 - t;
-          translateY = reduced ? 0 : -20 * t;
+          translateY = reduced ? 0 : -18 * t;
         } else {
           opacity = 0;
-          translateY = reduced ? 0 : -20;
+          translateY = reduced ? 0 : -18;
         }
       } else {
-        const fadeSpan = Math.min(0.045, (end - start) * 0.3);
+        const fadeSpan = Math.min(0.05, (end - start) * 0.3);
         const inEnd = start + fadeSpan;
         const outStart = end - fadeSpan;
 
         if (progress <= start || progress >= end) {
           opacity = 0;
-          translateY = reduced ? 0 : progress <= start ? 22 : -14;
+          translateY = reduced ? 0 : progress <= start ? 18 : -12;
         } else if (progress < inEnd) {
           const t = smoothstep(start, inEnd, progress);
           opacity = t;
-          translateY = reduced ? 0 : 22 * (1 - t);
+          translateY = reduced ? 0 : 18 * (1 - t);
         } else if (progress <= outStart) {
           opacity = 1;
           translateY = 0;
         } else {
           const t = smoothstep(outStart, end, progress);
           opacity = 1 - t;
-          translateY = reduced ? 0 : -14 * t;
+          translateY = reduced ? 0 : -12 * t;
         }
       }
 
@@ -635,12 +649,22 @@
         const target = parseFloat(a.dataset.navProgress || '0');
         const isCurrent =
           !pastShowcase &&
-          ((target === 0 && progress < 0.20) ||
-            (target > 0.2 && target < 0.5 && progress >= 0.20 && progress < 0.46) ||
-            (target >= 0.5 && progress >= 0.46));
+          ((target === 0 && progress < 0.205) ||
+            (target > 0.2 && target < 0.5 && progress >= 0.205 && progress < 0.455) ||
+            (target >= 0.5 && progress >= 0.455));
         a.classList.toggle('is-active', isCurrent);
       }
     });
+  }
+
+  // Cinematic dissolve of <canvas> across the final 86% -> 100% of showcase scroll
+  function updateCanvasExit(progress) {
+    if (!canvasWrapEl) return;
+    const exitT = smoothstep(0.86, 1.0, progress);
+    const opacity = 1 - exitT;
+    const scale = prefersReducedMotion.matches ? 1 : 1 - 0.05 * exitT;
+    canvasWrapEl.style.opacity = opacity.toFixed(4);
+    canvasWrapEl.style.transform = `scale(${scale.toFixed(4)})`;
   }
 
   function tick() {
@@ -662,6 +686,7 @@
 
     const smoothProgress = currentFrame / Math.max(totalFrames - 1, 1);
     updateStoryOverlays(smoothProgress);
+    updateCanvasExit(smoothProgress);
 
     if (currentFrame !== targetFrame || forceRedraw) {
       rafId = requestAnimationFrame(tick);
@@ -828,6 +853,32 @@
     });
   }
 
+  // Fallback reveal on scroll for Specs header in browsers without native CSS view-timeline
+  function initSpecsRevealFallback() {
+    const specsHeader = document.querySelector('.specs-section .section-header');
+    if (!specsHeader) return;
+    if (
+      window.CSS?.supports?.('(animation-timeline: view()) and (animation-range: entry)') ||
+      prefersReducedMotion.matches
+    ) {
+      return;
+    }
+
+    specsHeader.classList.add('reveal-fallback');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            specsHeader.classList.add('is-revealed');
+            observer.unobserve(specsHeader);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(specsHeader);
+  }
+
   // --------------------------------------------------------------------------
   // 7. Boot
   // --------------------------------------------------------------------------
@@ -835,6 +886,7 @@
     hydrateFromConfig();
     computeCanvasLayout();
     initScrollProgressFallback();
+    initSpecsRevealFallback();
     initPreorderDialog();
 
     let resizeRaf = null;
@@ -859,6 +911,7 @@
       targetFrame = currentFrame;
       drawFrame(Math.round(currentFrame));
       updateStoryOverlays(initialProgress);
+      updateCanvasExit(initialProgress);
       preloader.classList.add('is-done');
     });
   }

@@ -21,7 +21,8 @@
   --accent-soft: rgba(226, 199, 153, 0.14);
   --accent-border: rgba(226, 199, 153, 0.32);
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Comfortaa', 'DM Sans', sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --nav-h: 60px;
@@ -125,10 +126,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
   color: var(--text-primary);
 }
 
@@ -194,23 +195,16 @@ body {
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   color: var(--text-primary);
   text-decoration: none;
   padding-block: 6px;
 }
 
-.brand-mark {
-  width: 20px;
-  height: 20px;
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
 .brand-wordmark {
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
 }
 
@@ -355,17 +349,16 @@ body {
 }
 
 .chapter-dot-pip {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.28);
-  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, box-shadow 0.28s ease;
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.26);
+  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
 }
 
 .chapter-dot-btn.is-active .chapter-dot-pip {
   height: 22px;
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(226, 199, 153, 0.45);
 }
 
 /* ==========================================================================
@@ -392,6 +385,8 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
+  will-change: opacity, transform;
+  transform-origin: 50% 45%;
   /* Soft outer radial feathering layered with canvas inner-edge gradients */
   -webkit-mask-image: radial-gradient(ellipse 98% 96% at 50% 45%, #000 78%, transparent 100%);
   mask-image: radial-gradient(ellipse 98% 96% at 50% 45%, #000 78%, transparent 100%);
@@ -465,38 +460,23 @@ body {
 }
 
 .hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  display: inline-block;
   margin-bottom: 14px;
-  border-radius: 999px;
-  background: rgba(6, 10, 14, 0.58);
-  border: 1px solid var(--accent-border);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--accent);
-}
-
-.hero-badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
 }
 
 .hero-title {
   margin: 0;
-  font-size: clamp(2.9rem, 6.8vw, 5.5rem);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 6.6vw, 5.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
   background: linear-gradient(180deg, #FFFFFF 15%, #CBD5E1 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -556,43 +536,52 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-/* Stage 2 (22% - 44%): Bottom-Left Glass Card */
+/* Stage 2 (19% - 47%): Ultra-Compact Bottom-Left Glass Card */
 .story-bottom-left {
   left: 4vw;
   bottom: 4.5vh;
-  width: min(36vw, 430px);
+  width: min(32vw, 336px);
+  min-width: 272px;
 }
 
-/* Stage 3 (48% - 70%): Bottom-Right Glass Card */
+/* Stage 3 (44% - 72%): Ultra-Compact Bottom-Right Glass Card */
 .story-bottom-right {
   right: 4vw;
   bottom: 4.5vh;
-  width: min(36vw, 430px);
+  width: min(32vw, 336px);
+  min-width: 272px;
 }
 
 .story-bottom-left .glass-panel,
 .story-bottom-right .glass-panel {
-  padding: 18px 22px;
+  padding: 16px 20px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.card-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .card-title {
-  margin: 0 0 6px;
-  font-size: clamp(1.22rem, 1.85vw, 1.55rem);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.04rem, 1.35vw, 1.22rem);
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.16;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
-.card-desc {
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.48;
-  color: var(--text-secondary);
-}
-
 .metrics-row {
-  margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
   display: grid;
@@ -603,90 +592,74 @@ body {
 .metric-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .metric-value {
   font-family: var(--font-mono);
-  font-size: clamp(1.05rem, 1.55vw, 1.32rem);
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .metric-label {
   font-size: 0.72rem;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   color: var(--text-secondary);
 }
 
-/* Stage 4 (74% - 94%): Bottom-Center Horizontal Spec Bar (Leaves 12-Part Exploded View 100% Open Above!) */
+/* Stage 4 (69% - 96%): Compact Horizontal Spec Strip Bottom-Center */
 .story-bottom-bar {
   left: 50%;
-  bottom: 4.5vh;
-  width: min(92vw, 1080px);
+  bottom: 4vh;
+  width: min(92vw, 880px);
   transform: translateX(-50%);
 }
 
 .story-bottom-bar .glass-panel {
-  padding: 20px 28px;
+  padding: 14px 22px;
+  border-radius: 18px;
+}
+
+.bar-items {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 6px;
 }
 
-.bar-copy {
+.bar-item {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 4px 12px;
   min-width: 0;
-  max-width: 470px;
 }
 
-.bar-copy .eyebrow {
-  margin-bottom: 5px;
+.bar-item + .bar-item {
+  border-left: 1px solid var(--border);
 }
 
-.bar-copy .card-title {
-  margin: 0 0 4px;
-  font-size: clamp(1.18rem, 1.7vw, 1.45rem);
-}
-
-.bar-copy .card-desc {
-  font-size: 0.84rem;
-  line-height: 1.45;
-}
-
-.spec-pills {
-  display: flex;
-  align-items: stretch;
-  gap: 12px;
+.bar-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
   flex-shrink: 0;
 }
 
-.spec-pill {
-  padding: 12px 18px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-  min-width: 128px;
-}
-
-.spec-pill-value {
+.bar-label {
   font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: clamp(0.76rem, 1.05vw, 0.86rem);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-}
-
-.spec-pill-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -701,9 +674,10 @@ body {
 .specs-section {
   position: relative;
   z-index: 12;
-  background-color: var(--bg);
-  padding-block: clamp(88px, 11vh, 140px) clamp(56px, 8vh, 96px);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: -14vh;
+  padding-top: calc(14vh + clamp(56px, 7.5vh, 104px));
+  padding-bottom: clamp(56px, 8vh, 96px);
+  background: linear-gradient(to bottom, transparent 0%, var(--bg) 35%);
 }
 
 .section-header {
@@ -711,12 +685,46 @@ body {
   margin-bottom: clamp(40px, 5vh, 64px);
 }
 
+/* Smooth Scroll-Reveal for Specs Heading (Modern Web Guidance View Timeline + JS Fallback) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes specs-header-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .specs-section .section-header {
+      animation: specs-header-reveal auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 5% entry 65%;
+    }
+  }
+}
+
+.specs-section .section-header.reveal-fallback {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.specs-section .section-header.reveal-fallback.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .section-title {
   margin: 0 0 14px;
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
   color: var(--text-primary);
 }
 
@@ -845,10 +853,11 @@ body {
 
 .cta-title {
   margin: 0 0 14px;
-  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.06;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 4.4vw, 3.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
 .cta-subtitle {
@@ -1044,9 +1053,10 @@ dialog.preorder-dialog::backdrop {
 
 .dialog-title {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .dialog-close {
@@ -1243,9 +1253,10 @@ dialog.preorder-dialog::backdrop {
 
 .success-title {
   margin: 0 0 10px;
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .success-details {
@@ -1286,23 +1297,16 @@ dialog.preorder-dialog::backdrop {
 @media (max-width: 1024px) {
   .story-bottom-left,
   .story-bottom-right {
-    width: min(46vw, 390px);
+    width: min(44vw, 336px);
   }
 
   .story-bottom-bar .glass-panel {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    padding: 18px 22px;
+    padding: 12px 16px;
   }
 
-  .spec-pills {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .spec-pill {
-    min-width: 0;
+  .bar-item {
+    padding: 4px 8px;
+    gap: 7px;
   }
 }
 
@@ -1330,7 +1334,7 @@ dialog.preorder-dialog::backdrop {
 
   /* Stronger bottom scrim so docked mobile cards always read cleanly */
   .bottom-scrim {
-    height: 48vh;
+    height: 46vh;
     background: linear-gradient(
       to top,
       var(--bg) 0%,
@@ -1349,6 +1353,7 @@ dialog.preorder-dialog::backdrop {
     right: 16px;
     bottom: 20px;
     width: auto;
+    min-width: 0;
     transform: none;
   }
 
@@ -1359,29 +1364,30 @@ dialog.preorder-dialog::backdrop {
   .story-bottom-left .glass-panel,
   .story-bottom-right .glass-panel,
   .story-bottom-bar .glass-panel {
-    padding: 18px 18px;
+    padding: 15px 16px;
   }
 
   .card-title {
-    font-size: 1.25rem;
+    font-size: 1.08rem;
   }
 
-  .card-desc {
-    font-size: 0.84rem;
-    line-height: 1.48;
+  .bar-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
   }
 
-  .metrics-row {
-    margin-top: 14px;
-    padding-top: 14px;
+  .bar-item {
+    justify-content: flex-start;
+    padding: 4px 2px;
   }
 
-  .spec-pill {
-    padding: 10px 10px;
+  .bar-item + .bar-item {
+    border-left: 0;
   }
 
-  .spec-pill-value {
-    font-size: 0.88rem;
+  .bar-label {
+    font-size: 0.78rem;
   }
 
   .finish-options {
